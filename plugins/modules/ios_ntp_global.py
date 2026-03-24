@@ -1005,6 +1005,58 @@ EXAMPLES = """
 #     ],
 #     "update_calendar": true
 # }
+
+# Using state: merged - NTP Authentication Configuration
+# This example demonstrates configuring NTP with authentication keys
+# and trusted keys for secure NTP synchronization.
+
+# Before state:
+# -------------
+# router-ios#show running-config | section ^ntp
+# --------------------- EMPTY -----------------
+
+# Merged play:
+# ------------
+
+- name: Configure NTP with MD5 authentication
+  cisco.ios.ios_ntp_global:
+    config:
+      authenticate: true
+      authentication_keys:
+        - id: 1
+          algorithm: md5
+          key: "NtpSecureKey123"
+        - id: 2
+          algorithm: md5
+          key: "NtpBackupKey456"
+          encryption: 22
+      trusted_keys:
+        - range_start: 1
+        - range_start: 2
+      servers:
+        - server: 10.1.1.1
+          key: 1
+          prefer: true
+        - server: 10.1.1.2
+          key: 2
+      peers:
+        - peer: 10.2.2.1
+          key: 1
+          prefer: true
+    state: merged
+
+# Commands Fired:
+# ---------------
+# "commands": [
+#     "ntp authenticate",
+#     "ntp authentication-key 1 md5 NtpSecureKey123",
+#     "ntp authentication-key 2 md5 NtpBackupKey456 22",
+#     "ntp trusted-key 1",
+#     "ntp trusted-key 2",
+#     "ntp server 10.1.1.1 key 1 prefer",
+#     "ntp server 10.1.1.2 key 2",
+#     "ntp peer 10.2.2.1 key 1 prefer"
+# ]
 """
 
 RETURN = """
