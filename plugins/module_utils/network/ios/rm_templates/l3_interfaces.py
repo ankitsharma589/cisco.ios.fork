@@ -167,6 +167,24 @@ class L3_interfacesTemplate(NetworkTemplate):
             },
         },
         {
+            "name": "ipv4.unnumbered",
+            "getval": re.compile(
+                r"""
+                \s+ip\sunnumbered\s(?P<unnumbered>\S+)
+                $""", re.VERBOSE,
+            ),
+            "setval": "ip unnumbered {{ ipv4.unnumbered }}",
+            "result": {
+                "{{ name }}": {
+                    "ipv4": [
+                        {
+                            "unnumbered": "{{ unnumbered }}",
+                        },
+                    ],
+                },
+            },
+        },
+        {
             "name": "ipv4.mtu",
             "getval": re.compile(
                 r"""
