@@ -203,8 +203,8 @@ class L2_interfacesTemplate(NetworkTemplate):
                 $""", re.VERBOSE,
             ),
             "setval": "spanning-tree bpdufilter"
-                      "{{ ' enabled' if spanning_tree.bpdufilter.enabled|d(False) else ''}}"
-                      "{{ ' disabled' if spanning_tree.bpdufilter.disabled|d(False) else ''}}",
+                      "{{ ' enable' if spanning_tree.bpdufilter.enabled|d(False) else ''}}"
+                      "{{ ' disable' if spanning_tree.bpdufilter.disabled|d(False) else ''}}",
             "result": {
                 "{{ name }}": {
                     "spanning_tree": {
@@ -226,8 +226,8 @@ class L2_interfacesTemplate(NetworkTemplate):
                 $""", re.VERBOSE,
             ),
             "setval": "spanning-tree bpduguard"
-                      "{{ ' enabled' if spanning_tree.bpduguard.enabled|d(False) else ''}}"
-                      "{{ ' disabled' if spanning_tree.bpduguard.disabled|d(False) else ''}}",
+                      "{{ ' enable' if spanning_tree.bpduguard.enabled|d(False) else ''}}"
+                      "{{ ' disable' if spanning_tree.bpduguard.disabled|d(False) else ''}}",
             "result": {
                 "{{ name }}": {
                     "spanning_tree": {
